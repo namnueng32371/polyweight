@@ -1,0 +1,74 @@
+ /* CSS สำหรับสถานะ disabled */
+ button:disabled {
+    background-color: #e2e8f0; /* สีเทาอ่อน */
+    color: #a0aec0; /* สีตัวอักษรเทา */
+    cursor: not-allowed; /* เปลี่ยน cursor */
+}
+
+
+#notification-popup {
+    min-width: 250px;
+    max-width: 400px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: center; /* จัดให้อยู่ตรงกลางแนวนอน */
+    vertical-align: middle; /* จัดให้อยู่ตรงกลางแนวตั้ง */
+    padding: 8px;
+    border: 0px solid #ddd;
+}
+
+th {
+    background-color: #f4f4f4;
+}
+
+#dropdown {
+    position: absolute;
+    top: 100%;  /* วางตำแหน่งเมนูให้แสดงด้านล่าง */
+    right: 0;
+    z-index: 50; /* ทำให้เมนูอยู่เหนือองค์ประกอบอื่น */
+}
+
+[x-cloak] { display: none !important; }
+
+
+/* โฟกัสช่องสแกนเมื่อ Popup เปิด */
+#barcode-input:focus {
+    outline: 2px solid #3b82f6; /* สีน้ำเงิน */
+    outline-offset: 2px;
+}
+
+/* บัตรพนักงาน */
+@page {
+    size: 8.5cm 5.4cm;
+    margin: 0;
+}
+
+.card {
+    width: 8.5cm;
+    height: 5.4cm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #000;
+    padding: 10px;
+    font-family: Arial, sans-serif;
+}
