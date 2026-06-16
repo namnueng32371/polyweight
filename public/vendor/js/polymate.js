@@ -637,70 +637,70 @@ function closeDeleteModal() {
 }
 
 // Check-employee
-app.post("/check-employee", (req, res) => {
-    const { employeeId } = req.body;
+// app.post("/check-employee", (req, res) => {
+//     const { employeeId } = req.body;
 
-    // ตรวจสอบ Employee ID ในฐานข้อมูล
-    const query = "SELECT * FROM Users WHERE EmployeeID = ?";
-    db.query(query, [employeeId], (err, results) => {
-        if (err) {
-            return res.status(500).json({ error: "Database error" });
-        }
+//     // ตรวจสอบ Employee ID ในฐานข้อมูล
+//     const query = "SELECT * FROM Users WHERE EmployeeID = ?";
+//     db.query(query, [employeeId], (err, results) => {
+//         if (err) {
+//             return res.status(500).json({ error: "Database error" });
+//         }
 
-        if (results.length > 0) {
-            // ถ้ามี Employee ID ในระบบ
-            res.json({ exists: true, employeeName: results[0].EmployeeName });
-        } else {
-            // ถ้าไม่มี Employee ID ในระบบ
-            res.json({ exists: false });
-        }
-    });
-});
+//         if (results.length > 0) {
+//             // ถ้ามี Employee ID ในระบบ
+//             res.json({ exists: true, employeeName: results[0].EmployeeName });
+//         } else {
+//             // ถ้าไม่มี Employee ID ในระบบ
+//             res.json({ exists: false });
+//         }
+//     });
+// });
 
 // บันทึก Employee ID ลงในฐานข้อมูล
-app.post("/save-prepared-by", async (req, res) => {
-    const { employeeId, orderNumber } = req.body;
+// app.post("/save-prepared-by", async (req, res) => {
+//     const { employeeId, orderNumber } = req.body;
 
-    if (!employeeId || !orderNumber) {
-        return res
-            .status(400)
-            .json({ error: "กรุณาระบุ Employee ID และ Code ถังสารเคมี" });
-    }
+//     if (!employeeId || !orderNumber) {
+//         return res
+//             .status(400)
+//             .json({ error: "กรุณาระบุ Employee ID และ Code ถังสารเคมี" });
+//     }
 
-    try {
-        // ดึงชื่อพนักงานจากตาราง users
-        const [results] = await db
-            .promise()
-            .query("SELECT name FROM users WHERE EmployeeID = ?", [employeeId]);
+//     try {
+//         // ดึงชื่อพนักงานจากตาราง users
+//         const [results] = await db
+//             .promise()
+//             .query("SELECT name FROM users WHERE EmployeeID = ?", [employeeId]);
 
-        if (results.length === 0) {
-            return res.status(404).json({ error: "ไม่พบพนักงานในระบบ" });
-        }
+//         if (results.length === 0) {
+//             return res.status(404).json({ error: "ไม่พบพนักงานในระบบ" });
+//         }
 
-        const employeeName = results[0].name; // ได้ชื่อพนักงานมาแล้ว
+//         const employeeName = results[0].name; // ได้ชื่อพนักงานมาแล้ว
 
-        // อัปเดตลงในตาราง chemical_orders
-        const [updateResults] = await db
-            .promise()
-            .query(
-                "UPDATE chemical_orders SET prepared_by = ? WHERE order_number = ?",
-                [employeeName, orderNumber],
-            );
+//         // อัปเดตลงในตาราง chemical_orders
+//         const [updateResults] = await db
+//             .promise()
+//             .query(
+//                 "UPDATE chemical_orders SET prepared_by = ? WHERE order_number = ?",
+//                 [employeeName, orderNumber],
+//             );
 
-        if (updateResults.affectedRows === 0) {
-            return res
-                .status(404)
-                .json({ error: "ไม่พบคำสั่งสารเคมีนี้ในระบบ" });
-        }
+//         if (updateResults.affectedRows === 0) {
+//             return res
+//                 .status(404)
+//                 .json({ error: "ไม่พบคำสั่งสารเคมีนี้ในระบบ" });
+//         }
 
-        res.json({ success: true, employeeName });
-    } catch (err) {
-        console.error("Database error:", err);
-        res.status(500).json({
-            error: "เกิดข้อผิดพลาดในการดึงข้อมูลพนักงานหรืออัปเดตฐานข้อมูล",
-        });
-    }
-});
+//         res.json({ success: true, employeeName });
+//     } catch (err) {
+//         console.error("Database error:", err);
+//         res.status(500).json({
+//             error: "เกิดข้อผิดพลาดในการดึงข้อมูลพนักงานหรืออัปเดตฐานข้อมูล",
+//         });
+//     }
+// });
 
 // สร้างบัตรพนักงาน Barcode
 function showEmployeeCard(id, name, employeeID) {
@@ -783,13 +783,13 @@ function printCard() {
 }
 
 // serial port
-const express = require("express");
-const SerialPort = require("serialport");
-const Readline = require("@serialport/parser-readline");
-const app = express();
-const port = 3000;
+// const express = require("express");
+// const SerialPort = require("serialport");
+// const Readline = require("@serialport/parser-readline");
+// const app = express();
+// const port = 3000;
 
-let serialPort;
-let latestData = { weight: null, min: null, max: null };
+// let serialPort;
+// let latestData = { weight: null, min: null, max: null };
 
-app.use(express.json());
+// app.use(express.json());
