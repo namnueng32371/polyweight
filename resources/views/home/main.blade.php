@@ -22,7 +22,8 @@
         {{-- Sidebar Backdrop --}}
         <div id="sidebarBackdrop" class="fixed inset-0 z-10 hidden bg-gray-900 opacity-50"></div>
 
-        <div class="flex pt-16 overflow-hidden bg-white h-[calc(106vh-4rem)]"> <!-- ปรับความสูงให้เต็มพื้นที่ -->
+        <div class="flex pt-16 overflow-hidden bg-white h-[calc(106vh-4rem)]">
+            <!-- ปรับความสูงให้เต็มพื้นที่ -->
             {{-- Sidebar --}}
             @include('partials.sidebar')
             {{-- End Sidebar --}}

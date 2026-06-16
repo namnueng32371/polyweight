@@ -8,7 +8,7 @@ const btnClosePopup = document.getElementById("btn-close-popup");
 const inputBarcode = document.getElementById("input-barcode");
 const popupEmployeeScan = document.getElementById("popup-employee-scan");
 const btnCloseEmployeePopup = document.getElementById(
-    "btn-close-employee-popup"
+    "btn-close-employee-popup",
 );
 const chemicalTbody = document.getElementById("chemical-tbody");
 
@@ -30,28 +30,28 @@ btnConfirmChemical.classList.add(
     "text-white",
     "hover:bg-yellow-600",
     "focus:ring-2",
-    "focus:ring-yellow-300"
+    "focus:ring-yellow-300",
 );
 btnScanBarcode.classList.add(
     "bg-blue-500",
     "text-white",
     "hover:bg-blue-600",
     "focus:ring-2",
-    "focus:ring-blue-300"
+    "focus:ring-blue-300",
 );
 btnStartWeighing.classList.add(
     "bg-green-500",
     "text-white",
     "hover:bg-green-600",
     "focus:ring-2",
-    "focus:ring-green-300"
+    "focus:ring-green-300",
 );
 btnStopWeighing.classList.add(
     "bg-red-500",
     "text-white",
     "hover:bg-red-600",
     "focus:ring-2",
-    "focus:ring-red-300"
+    "focus:ring-red-300",
 );
 
 // Event: เมื่อคลิกปุ่ม Confirm สารเคมี
@@ -87,7 +87,7 @@ inputBarcode.addEventListener("keydown", async (event) => {
                     headers: {
                         "Content-Type": "application/json",
                         "X-CSRF-TOKEN": document.querySelector(
-                            'meta[name="csrf-token"]'
+                            'meta[name="csrf-token"]',
                         ).content,
                     },
                     body: JSON.stringify({ barcode }),
@@ -95,7 +95,7 @@ inputBarcode.addEventListener("keydown", async (event) => {
 
                 if (!response.ok) {
                     throw new Error(
-                        "เกิดข้อผิดพลาดในการเชื่อมต่อกับเซิร์ฟเวอร์"
+                        "เกิดข้อผิดพลาดในการเชื่อมต่อกับเซิร์ฟเวอร์",
                     );
                 }
 
@@ -112,7 +112,7 @@ inputBarcode.addEventListener("keydown", async (event) => {
                     document.querySelector("input[name='prepared_by']").value =
                         chemical.prepared_by;
                     document.querySelector(
-                        "input[name='chemical_name']"
+                        "input[name='chemical_name']",
                     ).value = chemical.name;
                     document.querySelector("input[name='quantity']").value =
                         chemical.quantity;
@@ -155,11 +155,11 @@ inputBarcode.addEventListener("keydown", async (event) => {
                     btnScanBarcode.disabled = false;
                     btnScanBarcode.classList.remove(
                         "cursor-not-allowed",
-                        "bg-gray-300"
+                        "bg-gray-300",
                     );
                     btnScanBarcode.classList.add(
                         "bg-blue-500",
-                        "hover:bg-blue-600"
+                        "hover:bg-blue-600",
                     );
                 } else {
                     showNotification("❌ ไม่พบถังสารเคมีนี้อยู่ในระบบ", 3000);
@@ -171,7 +171,7 @@ inputBarcode.addEventListener("keydown", async (event) => {
                 console.error("เกิดข้อผิดพลาดในการตรวจสอบข้อมูล:", error);
                 showNotification(
                     "⚠️ เกิดข้อผิดพลาดในการตรวจสอบข้อมูล กรุณาลองใหม่อีกครั้ง",
-                    3000
+                    3000,
                 );
             }
         } else {
@@ -263,7 +263,7 @@ document
                         headers: {
                             "Content-Type": "application/json",
                             "X-CSRF-TOKEN": document.querySelector(
-                                'meta[name="csrf-token"]'
+                                'meta[name="csrf-token"]',
                             ).content, // สำหรับ Laravel
                         },
                         body: JSON.stringify({ barcode: barcodeInput }),
@@ -295,10 +295,10 @@ document
                 } catch (error) {
                     console.error(
                         "⚠️ เกิดข้อผิดพลาดในการตรวจสอบชื่อสารเคมี:",
-                        error
+                        error,
                     );
                     showNotification(
-                        "⚠️ เกิดข้อผิดพลาดในการตรวจสอบชื่อสารเคมี"
+                        "⚠️ เกิดข้อผิดพลาดในการตรวจสอบชื่อสารเคมี",
                     );
                 }
             } else {
@@ -368,7 +368,7 @@ async function fetchChemicalLists(page = 1) {
                 headers: {
                     "Content-Type": "application/json",
                     "X-CSRF-TOKEN": document.querySelector(
-                        'meta[name="csrf-token"]'
+                        'meta[name="csrf-token"]',
                     ).content,
                 },
                 body: JSON.stringify({ barcode }),
@@ -431,15 +431,14 @@ async function fetchChemicalLists(page = 1) {
                 // คำนวณค่า to สำหรับข้อความ Showing / อัปเดตข้อความ Showing
                 const to = Math.min(
                     currentPage * perPage,
-                    data.pagination.total
+                    data.pagination.total,
                 );
-                document.getElementById(
-                    "pagination-showing"
-                ).textContent = `Showing to ${to} of ${data.pagination.total} entries`;
+                document.getElementById("pagination-showing").textContent =
+                    `Showing to ${to} of ${data.pagination.total} entries`;
 
                 // อัปเดตสถานะปุ่ม Previous และ Next
                 const prevButton = document.getElementById(
-                    "pagination-previous"
+                    "pagination-previous",
                 );
                 const nextButton = document.getElementById("pagination-next");
 
@@ -447,13 +446,13 @@ async function fetchChemicalLists(page = 1) {
                     prevButton.disabled = true;
                     prevButton.classList.add(
                         "opacity-50",
-                        "cursor-not-allowed"
+                        "cursor-not-allowed",
                     );
                 } else {
                     prevButton.disabled = false;
                     prevButton.classList.remove(
                         "opacity-50",
-                        "cursor-not-allowed"
+                        "cursor-not-allowed",
                     );
                 }
 
@@ -461,13 +460,13 @@ async function fetchChemicalLists(page = 1) {
                     nextButton.disabled = true;
                     nextButton.classList.add(
                         "opacity-50",
-                        "cursor-not-allowed"
+                        "cursor-not-allowed",
                     );
                 } else {
                     nextButton.disabled = false;
                     nextButton.classList.remove(
                         "opacity-50",
-                        "cursor-not-allowed"
+                        "cursor-not-allowed",
                     );
                 }
 
@@ -482,7 +481,7 @@ async function fetchChemicalLists(page = 1) {
             console.error("เกิดข้อผิดพลาดในการตรวจสอบข้อมูล:", error);
             showNotification(
                 "⚠️ เกิดข้อผิดพลาดในการตรวจสอบข้อมูล กรุณาลองใหม่อีกครั้ง",
-                3000
+                3000,
             );
         }
     }
@@ -568,7 +567,7 @@ employeeIdInput.addEventListener("keydown", async (event) => {
                 headers: {
                     "Content-Type": "application/json",
                     "X-CSRF-TOKEN": document.querySelector(
-                        'meta[name="csrf-token"]'
+                        'meta[name="csrf-token"]',
                     ).content,
                 },
                 body: JSON.stringify({ employeeId, orderNumber }),
@@ -591,22 +590,22 @@ employeeIdInput.addEventListener("keydown", async (event) => {
                 btnScanBarcode.disabled = true;
                 btnScanBarcode.classList.add(
                     "cursor-not-allowed",
-                    "bg-gray-300"
+                    "bg-gray-300",
                 );
                 btnScanBarcode.classList.remove(
                     "bg-blue-500",
-                    "hover:bg-blue-600"
+                    "hover:bg-blue-600",
                 );
 
                 // เปิดใช้งานปุ่ม "เริ่ม"
                 btnStartWeighing.disabled = false;
                 btnStartWeighing.classList.remove(
                     "cursor-not-allowed",
-                    "bg-gray-300"
+                    "bg-gray-300",
                 );
                 btnStartWeighing.classList.add(
                     "bg-green-500",
-                    "hover:bg-green-600"
+                    "hover:bg-green-600",
                 );
             } else {
                 // หากไม่มีข้อมูลพนักงานในระบบ ❌
@@ -685,7 +684,7 @@ app.post("/save-prepared-by", async (req, res) => {
             .promise()
             .query(
                 "UPDATE chemical_orders SET prepared_by = ? WHERE order_number = ?",
-                [employeeName, orderNumber]
+                [employeeName, orderNumber],
             );
 
         if (updateResults.affectedRows === 0) {
