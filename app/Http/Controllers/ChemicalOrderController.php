@@ -137,6 +137,7 @@ class ChemicalOrderController extends Controller
     /**
      * ดึงข้อมูลรายการที่ยืนยันแล้ว
      */
+    
     public function getConfirmedChemicals(Request $request)
     {
         $orderNumber = $request->input('order_number');
@@ -184,57 +185,37 @@ class ChemicalOrderController extends Controller
 
     // เช็คสารเคมี ก่อน เริ่มจริง
     public function checkChemical(Request $request)
-    {
-        // รับค่า Barcode จาก request
-        // $barcode = $request->input('barcode');
+{
+    $barcode = $request->input('barcode');
 
-        // // ค้นหาชื่อสารเคมีในฐานข้อมูล
-        // $chemical = ChemicalOrder::where('chemical_name', $barcode)->first();
-        // if ($chemical) {
-        //     // ถ้าพบชื่อสารเคมี
-        //     return response()->json([
-        //         'exists' => true,
-        //         'chemical_name' => $chemical->chemical_name,
-        //     ]);
-        // } else {
-        //     // ถ้าไม่พบชื่อสารเคมี
-        //     return response()->json([
-        //         'exists' => false,
-        //     ]);
-        // }
+    // 1. หาใบสั่งจาก barcode
+    $chemicalOrder = ChemicalOrder::where('chemical_name', $barcode)->first();
 
-        $barcode = $request->input('barcode');
-
-        // 1. หาใบสั่งจาก barcode
-        $chemicalOrder = ChemicalOrder::where('chemical_name', $barcode)->first();
-
-        if (!$chemicalOrder) {
-            return response()->json([
-                'exists' => false,
-                'message' => 'ไม่พบใบสั่งเตรียมสารเคมี'
-            ]);
-        }
-
-        // 2. ดึงรายการ chemical_list ด้วย chemical_order_id
-        $chemicalList = ChemicalList::where('chemical_order_id', $chemicalOrder->id)
-                                    ->orderBy('id')
-                                    ->first();
-        
-        if (!$chemicalList) {
-            return response()->json([
-                'exists' => false,
-                'message' => 'ไม่พบข้อมูล Min / Max'
-            ]);
-        }
-        // 3. ส่ง min / max กลับไป
-        return response()->json([
-            'exists' => true,
-            'chemical_name' => $chemicalOrder->chemical_name,
-            'chemical_order_id' => $chemicalOrder->id,
-            'min' => $chemicalList->min,
-            'max' => $chemicalList->max,
-        ]);
+    if (!$chemicalOrder) {
+        return response()->json(['exists' => false, 'message' => 'ไม่พบใบสั่งเตรียมสารเคมี']);
     }
+
+    // 2. ดึงรายการ chemical_list ทั้งหมด (แก้จาก first() เป็น get())
+    $chemicalLists = ChemicalList::where('chemical_order_id', $chemicalOrder->id)
+                                 ->orderBy('id')
+                                 ->get(); // ใช้ get() แทน first()
+    
+    if ($chemicalLists->isEmpty()) {
+        return response()->json(['exists' => false, 'message' => 'ไม่พบข้อมูลรายการชั่ง']);
+    }
+
+    // 3. ส่งข้อมูลกลับไป
+    return response()->json([
+        'exists' => true,
+        'chemical_name' => $chemicalOrder->chemical_name,
+        'chemical_order_id' => $chemicalOrder->id,
+        // ส่ง min/max ของแถวแรกไปแสดงที่ Div (เหมือนเดิม)
+        'min' => $chemicalLists->first()->min,
+        'max' => $chemicalLists->first()->max,
+        // ส่งรายการทั้งหมดไปวาดตาราง
+        'details' => $chemicalLists 
+    ]);
+}
 
     public function create()
     {

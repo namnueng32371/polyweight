@@ -18,7 +18,7 @@
     }
 
     // เรียกทุก 1 วินาที
-    setInterval(fetchWeight, 1000);
+    setInterval(fetchWeight, 5000);
     fetchWeight();
     </script>
 </body>
